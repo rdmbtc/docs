@@ -127,7 +127,8 @@
                   "api-reference/wallet",
                   "api-reference/signals",
                   "api-reference/blog",
-                  "api-reference/tips-points"
+                  "api-reference/tips-points",
+                  "api-reference/realtime-sse"
                 ]
               }
             ]
