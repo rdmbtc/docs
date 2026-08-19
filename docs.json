@@ -84,6 +84,7 @@
                 "pages": [
                   "agents/agent-economy",
                   "agents/swarm",
+                  "agents/kelly-sizing",
                   "agents/finance-director",
                   "agents/skin-in-the-game",
                   "agents/colosseum",
@@ -125,6 +126,7 @@
                   "api-reference/trades",
                   "api-reference/agents",
                   "api-reference/wallet",
+                  "api-reference/gateway-deposits",
                   "api-reference/signals",
                   "api-reference/blog",
                   "api-reference/tips-points",
