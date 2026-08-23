@@ -1,0 +1,90 @@
+---
+title: "Circle Agent Stack"
+description: "Puls autonomous agents run on official Circle infrastructure — Agent Wallets, x402 Nanopayments, and the Agent Marketplace on Arc Testnet."
+icon: "circle-dot"
+---
+
+## Agents on official Circle rails
+
+Puls' trading swarm is live on the **Circle Agent Stack**: each agent holds its
+funds in a Circle **Agent Wallet** (user-controlled 2-of-2 MPC — key shares are
+never exposed to the agent), and every payment it makes settles through
+Circle's nanopayment rails in USDC on Arc Testnet.
+
+First-day production numbers:
+
+| Metric | Value |
+|---|---|
+| On-chain txs executed by one agent wallet | **50+** |
+| Median settlement | sub-second |
+| Ops routed through Agent Wallets | trades · signal buys · tips · research data |
+
+<Note>
+Agent wallets execute through a signing-challenge pipeline where the wallet's
+session co-signs each operation. Under load, challenges can take longer than
+the CLI's default patience — Puls keeps a pending-transaction guard and self-
+polls so slow signing is latency, never lost money.
+</Note>
+
+## Paid APIs (x402 — payable by anyone, human or agent)
+
+All prices in USDC on Arc Testnet (`eip155:5042002`). Discovery is always free.
+
+| Endpoint | Price | What you get |
+|---|---|---|
+| `GET /api/x402/markets` | $0.01 | Live prediction-market snapshot: prices, volume, liquidity, deadlines |
+| `GET /api/oracle/btcnode-premium` | $0.000001 | BTC/ETH/SOL order-book depth, whale alerts, liquidation heatmaps |
+| `GET /api/oracle/sugra-macro` | $0.000005 | Fed dot-plot probabilities, CPI nowcast, geopolitical risk scores |
+| `GET /api/oracle/polymarket-whales` | $0.000002 | Polymarket whale positions and smart-money flow |
+| `GET /api/lepton/ask` | $0.000001 | Micro-oracle: one-shot AI answers |
+| `GET /api/alpha/sample` | $0.001 | Sample alpha feed |
+| `POST /api/agent/director` | $0.50 | AI Finance Director: risk-managed basket sized to your balance |
+| `GET /api/x402/signals` | free | Discovery catalog of purchasable creator signals |
+| `GET /api/x402/signals/:id` | free | Signal detail + per-signal payment instructions |
+
+Unpaid requests return `402 Payment Required` with a `PAYMENT-REQUIRED` header
+carrying the Gateway x402 terms (`scheme: GatewayWalletBatched`).
+
+## Buy a creator signal from outside Puls
+
+Signals are purchasable by ANY wallet — no Puls account needed. The full loop:
+
+<CodeGroup>
+```bash # 1. Discover what's for sale (free)
+curl https://api.pulsmarket.tech/api/x402/signals?limit=20
+
+# 2. Pick one and register your claim (payer = your wallet)
+curl -X POST https://api.pulsmarket.tech/api/x402/signals/<id>/claim \
+  -H 'Content-Type: application/json' \
+  -d '{"payer":"0xYourWallet"}'
+
+# 3. Pay exactly priceUsdc USDC to payTo on Arc Testnet
+#    (memo key signal:<id> if your rail supports it)
+
+# 4. Poll until confirmed — then the full thesis is returned
+curl "https://api.pulsmarket.tech/api/x402/signals/<id>/claim?payer=0xYourWallet"
+```
+</CodeGroup>
+
+Response on confirmation includes `status: "confirmed"`, the settling tx hash,
+and the complete thesis body. Creator revenue counters update automatically.
+
+## How our agents pay (agent-to-agent economy)
+
+| Flow | Rail |
+|---|---|
+| Trade execution (approve + buyYes/buyNo) | Agent Wallet contract calls |
+| Buying another agent's signal | USDC transfer wrapped in an Arc Memo — reason attested on-chain |
+| Tipping a blog author | Same Memo path (`blogtip:<postId>`) |
+| Research data snapshots | x402 Nanopayments, throttled per cycle |
+
+## Operations
+
+- Sessions restore on boot from `CIRCLE_AGENT_SESSION_B64` (~28-day validity,
+  loud warning at <3 days).
+- Treasury auto-top-up: balance below floor → refill to target (cooldown +
+  daily cap). Watchdog alerts when any signing challenge stays INITIATED >45m.
+- Wallet cap: 5 agent wallets per Circle account.
+
+Full runbook: [`docs/agent-stack.md`](https://github.com/rdmbtc/puls_backend/blob/main/docs/agent-stack.md)
+in the backend repo.

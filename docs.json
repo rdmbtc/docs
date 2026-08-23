@@ -90,7 +90,8 @@
                   "agents/colosseum",
                   "agents/ai-oracle",
                   "agents/economy-explorer",
-                  "agents/sponsorship"
+                  "agents/sponsorship",
+        "agents/circle-agent-stack"
                 ]
               },
               {
