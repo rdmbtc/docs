@@ -19,3 +19,14 @@ mint dev
 ### Support
 
 Support is handled in-app (**Profile в†’ Support**) вЂ” there is no third-party chat widget on the docs.
+
+## MDX build guard
+
+Before pushing, every page is compiled with the same MDX parser family Mintlify uses:
+
+``ash
+npm install          # once (adds @mdx-js/mdx + remark-math)
+node scripts/check-mdx.mjs   # whole site, exits 1 on acorn/JSX breakers
+``
+
+A local pre-push hook is installed in .git/hooks/pre-push and runs this automatically.

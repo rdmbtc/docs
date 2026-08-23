@@ -1,0 +1,15 @@
+{
+  "name": "puls-docs",
+  "private": true,
+  "description": "Puls documentation site (Mintlify) — docs.pulsmarket.tech",
+  "type": "module",
+  "scripts": {
+    "check:mdx": "node scripts/check-mdx.mjs"
+  },
+  "devDependencies": {
+    "@mdx-js/mdx": "^3.0.0"
+  },
+  "dependencies": {
+    "remark-math": "^6.0.0"
+  }
+}
