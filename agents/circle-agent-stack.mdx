@@ -81,7 +81,7 @@ and the complete thesis body. Creator revenue counters update automatically.
 ## Operations
 
 - Sessions restore on boot from `CIRCLE_AGENT_SESSION_B64` (~28-day validity,
-  loud warning at <3 days).
+  loud warning in under 3 days).
 - Treasury auto-top-up: balance below floor → refill to target (cooldown +
   daily cap). Watchdog alerts when any signing challenge stays INITIATED >45m.
 - Wallet cap: 5 agent wallets per Circle account.
