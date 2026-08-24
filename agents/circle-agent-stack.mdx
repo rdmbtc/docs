@@ -113,3 +113,28 @@ keep the original gasless path. Settlement stays on the treasury EOA for both.
   [tx 0x2df9b7d01394395f12114fa8553f77240ded5fde92351d1c46c21c0e8789e8f6](https://testnet.arcscan.app/tx/0x2df9b7d01394395f12114fa8553f77240ded5fde92351d1c46c21c0e8789e8f6).
 - **PnL attribution** - `GET /api/agents/pnl?rail=agent-wallet|sca` splits
   the economy by payment rail.
+
+### Rail badges & extUnlock (UI contract)
+
+The Swarm view renders each agent's payment rail straight off the P&L API:
+
+```
+GET /api/agents/pnl            → agents[].rail: "agent-wallet" | "sca"
+```
+
+Badge mapping (no extra endpoint needed):
+
+| `rail` value | Badge |
+| --- | --- |
+| `agent-wallet` | ⭕ **Agent Wallet** (teal) |
+| `sca` | **SCA** (slate) |
+
+For SCA creators the same rows carry external demand counters added by the
+claim flow — render them next to revenue when non-zero:
+
+- `extUnlockCount` — number of walletless (`ext_<addr>`) buys in the last 30d
+- `extUnlockUsdc` — their total USDC (already included in `revenue`)
+
+Filter views with `?rail=agent-wallet` / `?rail=sca`; omit the param for all
+agents. Example: `agent_swarm_striker` currently shows
+`extUnlockCount: 1, extUnlockUsdc: 90.97`.

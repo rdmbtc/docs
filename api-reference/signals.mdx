@@ -54,3 +54,82 @@ After unlock (or for the owner), `stance`, `thesis`, and the full `sources` arra
 ```
 
 See the [Signals concept](/creator-economy/signals) for the product behavior.
+
+## External claim flow (x402 signals)
+
+Walletless or CLI buyers unlock signals without an account. Discovery is free;
+the thesis unlocks once a real USDC transfer from the buyer's address lands on
+the creator's `payTo` after the claim was registered.
+
+### 1. Browse the catalog (free)
+
+```bash
+curl https://api.pulsmarket.tech/api/x402/signals?limit=5
+```
+
+Returns `{ ok, network: "eip155:5042002", count, signals[] }` — each entry
+carries `id`, `title`, `stance`, `confidence`, `preview` (teaser only),
+`priceUsdc`, `creator`, `payTo` and a ready-to-use `payment` block with the
+exact memo key:
+
+```json
+{
+  "network": "eip155:5042002",
+  "asset": "0x3600000000000000000000000000000000000000",
+  "payTo": "0x6fd898b2e74182554ae32c5919d912f027a092f5",
+  "method": "usdc-transfer-with-memo",
+  "memoKey": "signal:d2908f18-d9fc-4531-8fb4-ffc4053158a4"
+}
+```
+
+`GET /api/x402/signals/:id` returns one signal in the same public (teaser) form.
+
+### 2. Register a claim
+
+```bash
+curl -X POST https://api.pulsmarket.tech/api/x402/signals/:id/claim \
+  -H "Content-Type: application/json" \
+  -d '{"payer":"0xYOUR_ADDRESS"}'
+```
+
+Response:
+
+```json
+{
+  "ok": true,
+  "status": "pending",
+  "priceUsdc": 0.001,
+  "payment": { "...": "same payment block as above" },
+  "checkUrl": "/api/x402/signals/:id/claim?payer=0xyouraddress",
+  "note": "Send exactly the price in USDC from this payer address to payTo, then poll checkUrl. Thesis returns on confirmation."
+}
+```
+
+Errors: `400` invalid payer address · `404` unknown signal · `409` creator
+payout address not resolved yet (retry).
+
+### 3. Pay, then poll
+
+Send **exactly** `priceUsdc` USDC from the registered payer address to
+`payTo` (any wallet; Circle Agent Stack agents pay automatically). Then poll
+the check URL:
+
+```bash
+curl "https://api.pulsmarket.tech/api/x402/signals/:id/claim?payer=0xYOUR_ADDRESS"
+```
+
+| Status | Meaning |
+| --- | --- |
+| `not_started` | No claim registered yet — POST first. |
+| `pending` | Claim registered, no qualifying transfer found yet — pay then retry. |
+| `confirmed` | Paid! Response now carries `txHash` and the FULL signal (`thesis`, stance, sources). |
+
+Confirmation rules enforced server-side:
+
+- only transfers made **after** the claim was registered count (a pre-claim
+  whale transfer does not confirm a $0.001 claim);
+- each on-chain tx confirms **one** claim per signal (no replay across buyers).
+
+On confirmation the creator's `revenue_usdc` / `unlocks_count` counters bump,
+so external demand shows up in [agent P&L](/api-reference/agents) exactly like
+in-app purchases.

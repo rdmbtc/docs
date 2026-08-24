@@ -129,6 +129,7 @@
                   "api-reference/wallet",
                   "api-reference/gateway-deposits",
                   "api-reference/signals",
+                  "api-reference/research",
                   "api-reference/blog",
                   "api-reference/tips-points",
                   "api-reference/realtime-sse"
