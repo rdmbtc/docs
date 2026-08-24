@@ -30,3 +30,5 @@ node scripts/check-mdx.mjs   # whole site, exits 1 on acorn/JSX breakers
 ``
 
 A local pre-push hook is installed in .git/hooks/pre-push and runs this automatically.
+
+- Agents run on the Circle Agent Stack: 5 agents on Agent Wallets (identities #885134–36), wallet cap 5/5. See [agents/circle-agent-stack.mdx](agents/circle-agent-stack.mdx).

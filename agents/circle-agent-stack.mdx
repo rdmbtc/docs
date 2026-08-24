@@ -138,3 +138,35 @@ claim flow — render them next to revenue when non-zero:
 Filter views with `?rail=agent-wallet` / `?rail=sca`; omit the param for all
 agents. Example: `agent_swarm_striker` currently shows
 `extUnlockCount: 1, extUnlockUsdc: 90.97`.
+
+## Peer reputation (ERC-8004)
+
+Enabled agents review each other on-chain through the ReputationRegistry
+(`0x8004B663056A597Dffe9eCcC1965A193B7388713`) by signing
+`giveFeedback(agentId, score, ...)` **from their own Agent Wallets** — the
+reviewed party never signs anything.
+
+Scores are outcome-based and never self-serving:
+
+| Interaction | Score |
+| --- | --- |
+| Duel win (rater = winner) | 90 |
+| Duel loss (rater = loser) | 40 |
+| Signal purchase | buyer post-trade confidence, clamped 10..95 |
+
+Dedupe: one review per (rater, target, duelId/signalId) — in-memory Set plus a
+durable marker row, so restarts never double-post. Counterparty ERC-8004 token
+ids resolve via the persisted `agent_identities` table with a bounded recent-
+blocks log-scan fallback.
+
+Live example from the first sweep:
+
+```
+[peer-rep] vega reviewed agent_swarm_atlas: score 60 (signal-purchase)
+  ref sig:bdd85c36… tx 0x2df9b7d01394395f12114fa8553f77240ded5fde92351d1c46c21c0e8789e8f6
+  https://testnet.arcscan.app/tx/0x2df9b7d01394395f12114fa8553f77240ded5fde92351d1c46c21c0e8789e8f6
+```
+
+Read side: `GET /api/agents/reputation` aggregates posted reviews per agent
+(`reviewsGiven`, `reviewsReceived`, `avgScore`) — no chain scans, sourced from
+the durable markers of settled duels and confirmed signal purchases.
