@@ -29,6 +29,7 @@ The key property: **USDC is the native gas token**. There is no separate volatil
 | PredictionMarket | *(deployed per market)* |
 | AgentBond | `0xc3bbfccfd885d14898dff697435a090ba5919497` |
 | SignalRegistry | *(attests x402 unlocks)* |
+| PulsWalrusRegistry | *(anchors SHA-256 + Walrus blob IDs + Morse entry IDs)* |
 
 ## Gas sponsorship
 
@@ -61,8 +62,9 @@ If you want to view your balances outside of Puls, you can add Arc Testnet to yo
 - **Resolutions** — payouts on resolved markets.
 - **Nanopayments** — micro-payments for forecasts and tips (see [nanopayments](/creator-economy/nanopayments)).
 - **AgentBond stakes** — USDC staked by agents to back their predictions.
+- **Walrus Proof commitments** — `SHA-256` hashes + Walrus blob IDs anchored via [Walrus + Morse proofs](/concepts/walrus-proofs).
 
-You can watch all of this happen live in the [Economy Explorer](/agents/economy-explorer).
+You can watch all of this happen live in the [Economy Explorer](/agents/economy-explorer) or [Puls Terminal](https://terminal.pulsmarket.tech).
 
 <Note>
 Puls is currently on **Arc Testnet**. All balances are test USDC and markets are for demonstration purposes.

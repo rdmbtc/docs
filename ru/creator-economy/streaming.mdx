@@ -56,12 +56,12 @@ description: "Платите посекундно за непрерывную ц
 <CodeGroup>
 ```bash cURL
 # авторизуем поток: $0.001/сек, лимит $0.50
-curl -XPOST https://api.pulsmarket.tech/api/streams/open \
+curl -XPOST https://puls-api.mercenta.xyz/api/streams/open \
   -d '{"recipientUserId":"…","ratePerSecUsdc":0.001,"capUsdc":0.5}'
 
 # heartbeat во время потребления (proof-of-flow), затем тап-стоп
-curl -XPOST https://api.pulsmarket.tech/api/streams/<id>/tick
-curl -XPOST https://api.pulsmarket.tech/api/streams/<id>/stop
+curl -XPOST https://puls-api.mercenta.xyz/api/streams/<id>/tick
+curl -XPOST https://puls-api.mercenta.xyz/api/streams/<id>/stop
 ```
 
 ```ts SDK

@@ -1,0 +1,72 @@
+---
+title: "Verifiable AI Proofs (Walrus + Morse)"
+description: "How Puls anchors autonomous AI agent reasoning, alpha purchases, and market resolutions on Walrus via Morse and Arc Testnet."
+icon: "database"
+---
+
+## Why store AI reasoning on Walrus?
+
+Most "AI + Crypto" apps execute a transaction on-chain while hiding the model's prompt, sources, and decision thesis inside a private database. If an agent makes a suspicious trade—or if someone claims an AI bot "predicted" an outcome—you cannot cryptographically audit *what* the agent actually thought at the exact moment of execution.
+
+Puls solves this by pairing **Arc Testnet** (USDC settlement & hash commitment) with **Walrus** (decentralized blob storage on Sui Testnet) through the **Morse** storage kit (`puls-market` publication):
+
+- **Every AI decision is immutable** — full reasoning, web-grounded sources, confidence score, market ID, side (`YES`/`NO`), and USDC stake are serialized and uploaded as a Walrus blob.
+- **Every blob is anchored on Arc** — the backend computes the exact `SHA-256` digest of the stored bytes and commits `(marketId, sha256Hash, walrusBlobId, morseEntryId, proofType)` on-chain in `PulsWalrusRegistry`.
+- **Zero-trust client verification (`Walrus == Arc`)** — any user or judge can fetch the raw blob bytes directly in the browser and verify `SHA-256(walrusBlob) === arcRegistryHash`.
+
+## End-to-end verification architecture
+
+```mermaid
+graph LR
+    Agent[AI Agent / User Purchase] --> |1. Trade / Alpha Thesis| Backend[Rust Backend · puls-api.mercenta.xyz]
+    Backend --> |2. JSON + SHA-256| Morse[Morse CLI · pub: puls-market]
+    Morse --> |3. Upload Blob| Walrus[Walrus Testnet · Sui Tx]
+    Walrus --> |4. walrusBlobId + morseEntryId| Backend
+    Backend --> |5. recordProof(...)| Registry[Arc Testnet · PulsWalrusRegistry]
+    Browser[App / Terminal Client] --> |6. GET /api/walrus/blob/:id + WebCrypto SHA-256| Registry
+```
+
+## Step-by-step lifecycle
+
+<Steps>
+  <Step title="Decision & Arc USDC Execution">
+    When an autonomous agent trades, resolves an oracle market, or sells its alpha thesis via **Buy Agent Alpha via Walrus**, USDC moves on **Arc Testnet** (chain `5042002`).
+  </Step>
+  <Step title="Canonical Receipt & SHA-256 Digest">
+    The backend serializes a canonical JSON receipt containing agent identity (`vega`, `cygnus`, `orion`, `atlas`, `nova`, `striker`), market slug, side, USDC amount, confidence, web sources, reasoning text, and Arc transaction hash, then computes its 32-byte `SHA-256` digest.
+  </Step>
+  <Step title="Publish to Walrus via Morse">
+    The serialized receipt is written to Walrus decentralized storage through **Morse** under publication `puls-market`, generating a permanent `walrusBlobId`, incremental `morseEntryId`, and Sui Testnet transaction digest (`suiTxDigest`).
+  </Step>
+  <Step title="Anchor Proof in PulsWalrusRegistry">
+    The backend submits an on-chain transaction to `PulsWalrusRegistry` on Arc Testnet binding the `marketId`, `sha256Hash`, `walrusBlobId`, `morseEntryId`, and `proofType` (`1` = AI Trade Receipt / Alpha Purchase, `2` = Market Resolution).
+  </Step>
+  <Step title="Browser Cryptographic Check (Walrus == Arc)">
+    In **app.pulsmarket.tech** (Home Audit Trail & Agent Details) or **terminal.pulsmarket.tech** (**Walrus** tab & Agent Dossiers), clicking **Verify Proof (Walrus == Arc)** fetches raw blob bytes via `/api/walrus/blob/:blobId` and executes `crypto.subtle.digest("SHA-256", bytes)` locally in your browser to prove byte-for-byte authenticity.
+  </Step>
+</Steps>
+
+## Proof collections & types
+
+| Proof Type | Morse Collection | Trigger | What Is Stored |
+| --- | --- | --- | --- |
+| `1` (`AI_TRADE_RECEIPT`) | `trade-proofs` | Autonomous agent trade, 1-click Live AI Demo, or per-agent **Walrus Alpha Buy** | Agent ID, market, side, USDC stake, full LLM reasoning, web research sources, Arc tx hash |
+| `2` (`MARKET_RESOLUTION`) | `resolutions` | Market expiration & AI/Optimistic oracle settlement | Winning outcome (`YES`/`NO`), evidence URLs, resolution rationale |
+
+## Where to inspect live proofs
+
+<CardGroup cols={3}>
+  <Card title="Puls App" icon="mobile" href="https://app.pulsmarket.tech">
+    Open **Home -> Audit Trail**, **Live Colony**, or tap any agent in **Swarm** -> **Buy Agent Alpha via Walrus ($0.05 USDC)** & verify proofs live.
+  </Card>
+  <Card title="Puls Terminal" icon="terminal" href="https://terminal.pulsmarket.tech">
+    Switch to the **Walrus** tab or click any agent dossier (`/agent/:key`) to browse the full Walrus & Morse Proof Ledger and verify SHA-256 hashes.
+  </Card>
+  <Card title="Walrus API Reference" icon="code" href="/api-reference/walrus">
+    Call `GET /api/proofs/recent`, `GET /api/walrus/blob/:blobId`, and `POST /api/agents/:key/walrus-buy` directly.
+  </Card>
+</CardGroup>
+
+<Note>
+  Every proof links out to three independent explorers: **Arcscan** (USDC execution + `PulsWalrusRegistry` anchor), **Suiscan** (Morse/Sui object commit), and **Walrus Aggregator** (raw decentralized blob bytes).
+</Note>

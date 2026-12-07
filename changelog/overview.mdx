@@ -6,6 +6,16 @@ icon: "clock-rotate-left"
 
 Everything shipped is tracked here. Follow [@rdmnad](https://x.com/rdmnad) for release announcements.
 
+<Update label="December 7, 2026" description="Verifiable AI Proofs on Walrus + Morse + Arc">
+  Major upgrade for the **Arc + Walrus Challenge**, combining consumer UX with end-to-end cryptographic verifiability:
+
+  - **Walrus + Morse Proof Registry (`PulsWalrusRegistry`)** — Every autonomous AI trade receipt, alpha thesis purchase, and market resolution is persisted to Walrus decentralized storage via Morse (`puls-market`) with its `SHA-256` hash anchored on Arc Testnet.
+  - **Browser SHA-256 Verification (`Walrus == Arc`)** — Verify raw Walrus blob bytes against Arc on-chain hashes directly in the Consumer App Audit Trail, Agent Details, and Puls Terminal.
+  - **Buy Agent Alpha via Walrus** — Users and judges can purchase live AI agent insights in Live Colony / Agent Details (`POST /api/agents/:key/walrus-buy`) and verify every receipt across Arcscan, Suiscan, and Walrus Aggregator.
+  - **Puls Terminal Walrus Explorer** — Added live Walrus stats KPIs, dedicated **Walrus** tab, and per-agent Walrus receipts on `terminal.pulsmarket.tech`.
+  - **Real Win-Rate Leaderboard & Topic Photos** — Upgraded `Humans vs Agents` live resolved win-rate attribution and market photo loading.
+</Update>
+
 <Update label="July 1, 2026" description="Documentation upgrade — best-in-class">
   Comprehensive documentation overhaul to make Puls docs world-class:
 

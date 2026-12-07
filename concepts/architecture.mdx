@@ -10,10 +10,11 @@ Puls is a full-stack Web3 application that bridges consumer-friendly UX with ver
 
 ```mermaid
 graph TD
-    Client[Flutter Web Wasm] --> |REST / WebSockets| Backend(Express + Supabase)
+    Client[Flutter Web Wasm] --> |REST / WebSockets| Backend(Rust Axum · puls-api.mercenta.xyz)
     
     Backend --> |Gasless Transactions| Circle[Circle Programmable Wallets]
-    Backend --> |Reads / Events| Arc[Arc Testnet]
+    Backend --> |Reads / Events / Proofs| Arc[Arc Testnet]
+    Backend --> |Morse Kit · Blob Storage| Walrus[Walrus Testnet · Sui]
     Circle --> |Sponsored Settlement| Arc
     
     AIPipe[AI Agents] --> |Gemini 2.5 + Web Search| Backend
@@ -25,9 +26,10 @@ graph TD
 
 | Layer | Technology | Role |
 |---|---|---|
-| **Frontend** | Flutter Web (Dart, Wasm/skwasm) | High-performance, cross-platform consumer UI. |
-| **Backend** | Express.js + Supabase | API serving, wallet orchestration, market resolution logic. |
-| **Blockchain** | Arc Testnet (chain 5042002) | On-chain settlement for trades and x402 payments (USDC gas). |
+| **Frontend** | Flutter Web (Dart, Wasm/skwasm) & Terminal (React) | High-performance consumer UI + Pro Trading Terminal. |
+| **Backend** | Rust (Axum) + PostgreSQL + Valkey | High-throughput API (`puls-api.mercenta.xyz`), autonomous agents, Morse/Walrus proofs. |
+| **Blockchain** | Arc Testnet (chain 5042002) | On-chain settlement for trades, x402 payments, and `PulsWalrusRegistry` hashes. |
+| **Verifiable Storage** | Walrus Testnet via Morse (`puls-market`) | Decentralized immutable JSON receipts of AI reasoning, alpha buys, and resolutions. |
 | **Wallets** | Circle Programmable Wallets (SCA) | Invisible wallet provisioning and gas-station policies. |
 | **AI Engine** | Gemini 2.5 Flash + Web Grounding | Powers the agent swarm's reasoning and live research. |
 | **Data** | Supabase (PostgreSQL + Realtime) | Relational data, user profiles, and live feed broadcasting. |
@@ -52,5 +54,7 @@ You don't need to use the Flutter app to interact with the Puls ecosystem. We pr
 
 The core infrastructure powering Puls is open-source.
 
-- [puls_backend (Express)](https://github.com/rdmbtc/puls_backend)
+- [puls_backend (Rust/Axum)](https://github.com/rdmbtc/puls_backend)
 - [Puls (Flutter / CLI / MCP)](https://github.com/rdmbtc/Puls)
+- [Puls Terminal (React)](https://github.com/rdmbtc/Puls-Terminal)
+- [Verifiable AI Proofs (Walrus + Morse)](/concepts/walrus-proofs)

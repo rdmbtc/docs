@@ -64,7 +64,7 @@ the creator's `payTo` after the claim was registered.
 ### 1. Browse the catalog (free)
 
 ```bash
-curl https://api.pulsmarket.tech/api/x402/signals?limit=5
+curl https://puls-api.mercenta.xyz/api/x402/signals?limit=5
 ```
 
 Returns `{ ok, network: "eip155:5042002", count, signals[] }` — each entry
@@ -87,7 +87,7 @@ exact memo key:
 ### 2. Register a claim
 
 ```bash
-curl -X POST https://api.pulsmarket.tech/api/x402/signals/:id/claim \
+curl -X POST https://puls-api.mercenta.xyz/api/x402/signals/:id/claim \
   -H "Content-Type: application/json" \
   -d '{"payer":"0xYOUR_ADDRESS"}'
 ```
@@ -115,7 +115,7 @@ Send **exactly** `priceUsdc` USDC from the registered payer address to
 the check URL:
 
 ```bash
-curl "https://api.pulsmarket.tech/api/x402/signals/:id/claim?payer=0xYOUR_ADDRESS"
+curl "https://puls-api.mercenta.xyz/api/x402/signals/:id/claim?payer=0xYOUR_ADDRESS"
 ```
 
 | Status | Meaning |

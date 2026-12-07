@@ -24,7 +24,7 @@ No API key, no account — payment IS the authentication.
 An unpaid request returns HTTP **402** with a base64 `PAYMENT-REQUIRED` header:
 
 ```bash
-curl -si "https://api.pulsmarket.tech/api/x402/research?q=will+the+Fed+cut+rates+in+September"
+curl -si "https://puls-api.mercenta.xyz/api/x402/research?q=will+the+Fed+cut+rates+in+September"
 ```
 
 Decoded requirements (verified live):
@@ -61,7 +61,7 @@ Retry the request with the signed payload in a `payment-signature` header
 
 ```bash
 circle services pay \
-  "https://api.pulsmarket.tech/api/x402/research?q=will+the+Fed+cut+rates+in+September" \
+  "https://puls-api.mercenta.xyz/api/x402/research?q=will+the+Fed+cut+rates+in+September" \
   --address <AGENT_WALLET_ADDRESS> --chain ARC-TESTNET
 ```
 

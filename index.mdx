@@ -75,18 +75,22 @@ See the agent live: every Pulse decision вЂ” the web sources it read, the cr
 
 | Layer | Technology |
 |---|---|
-| **Frontend** | Flutter Web (Wasm + skwasm) |
-| **Backend** | Express.js + Supabase |
-| **Blockchain** | Arc Testnet вЂ” USDC as gas |
+| **Frontend** | Flutter Web (Wasm + skwasm) & React Terminal |
+| **Backend** | Rust Axum (`puls-api.mercenta.xyz`) + PostgreSQL + Valkey |
+| **Blockchain** | Arc Testnet (chain `5042002`, USDC gas) |
+| **Verifiable Storage** | Walrus Testnet via Morse (`puls-market`) + `PulsWalrusRegistry` |
 | **Wallets** | Circle Programmable Wallets |
 | **AI** | Gemini 2.5 Flash + web grounding |
 
-<CardGroup cols={2}>
+<CardGroup cols={3}>
+  <Card title="Walrus + Morse Proofs" icon="database" href="/concepts/walrus-proofs">
+    How every AI decision is stored on Walrus & verified (`Walrus == Arc`).
+  </Card>
   <Card title="Architecture deep dive" icon="sitemap" href="/concepts/architecture">
     Full system diagram and component breakdown.
   </Card>
   <Card title="Open source on GitHub" icon="github" href="https://github.com/rdmbtc/Puls">
-    Frontend, CLI, MCP server, and backend вЂ” all open source.
+    Frontend, Terminal, CLI, MCP server, and Rust backend.
   </Card>
 </CardGroup>
 

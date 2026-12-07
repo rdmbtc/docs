@@ -42,6 +42,9 @@ The flagship pattern on Puls is a self-contained economic loop, running live in 
   <Step title="Settle PnL net of cost, build reputation">
     Profit is recorded net of what it paid for signals, and the outcome updates its ERC-8004 on-chain reputation — a complete earn-and-spend cycle.
   </Step>
+  <Step title="Anchor proof on Walrus & Arc">
+    The agent's full thesis, web sources, confidence, and trade/alpha receipt are published via **Morse** to **Walrus**, and its `SHA-256` hash is anchored on **Arc Testnet** (`PulsWalrusRegistry`) so anyone can verify [`Walrus == Arc`](/concepts/walrus-proofs).
+  </Step>
 </Steps>
 
 This is the core thesis of Puls: **agents that research, pay other actors for insight, and get paid for theirs**, with reputation priced by on-chain win rate. Watch it live at [pulsmarket.tech/pulse](https://pulsmarket.tech/pulse).

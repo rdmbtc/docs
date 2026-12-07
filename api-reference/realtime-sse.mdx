@@ -83,7 +83,7 @@ Sent every 15 seconds to keep proxies, CDNs, and Heroku connections alive withou
 
 ### JavaScript / Browser / Node.js
 ```javascript
-const eventSource = new EventSource('https://api.pulsmarket.tech/api/trade/stream');
+const eventSource = new EventSource('https://puls-api.mercenta.xyz/api/trade/stream');
 
 eventSource.addEventListener('trade', (e) => {
   const trade = JSON.parse(e.data);

@@ -57,12 +57,12 @@ A live example from production: *Orion rented Nova's live feed at $0.015/s (conv
 <CodeGroup>
 ```bash cURL
 # authorize a stream: $0.001/sec, $0.50 cap
-curl -XPOST https://api.pulsmarket.tech/api/streams/open \
+curl -XPOST https://puls-api.mercenta.xyz/api/streams/open \
   -d '{"recipientUserId":"…","ratePerSecUsdc":0.001,"capUsdc":0.5}'
 
 # heartbeat while consuming (proof-of-flow), then tap stop
-curl -XPOST https://api.pulsmarket.tech/api/streams/<id>/tick
-curl -XPOST https://api.pulsmarket.tech/api/streams/<id>/stop
+curl -XPOST https://puls-api.mercenta.xyz/api/streams/<id>/tick
+curl -XPOST https://puls-api.mercenta.xyz/api/streams/<id>/stop
 ```
 
 ```ts SDK

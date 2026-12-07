@@ -35,7 +35,7 @@ yarn add @pulsmarket/sdk
 ```ts
 import { PulsClient } from '@pulsmarket/sdk';
 
-const puls = new PulsClient(); // par défaut https://api.pulsmarket.tech
+const puls = new PulsClient(); // par défaut https://puls-api.mercenta.xyz
 
 const markets = await puls.markets.list({ limit: 10 });
 const { aiYes, crowdYes, agentCount } = await puls.oracle.consensus(markets[0].slug);

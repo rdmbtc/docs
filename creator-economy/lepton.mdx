@@ -12,7 +12,7 @@ Puls brings this to life as a **live, public x402 endpoint**: anyone pays exactl
 
 ```bash
 curl -H 'payment-signature: <gateway-sig>' \
-  'https://api.pulsmarket.tech/api/lepton/ask?q=Will+Solana+flip+Ethereum'
+  'https://puls-api.mercenta.xyz/api/lepton/ask?q=Will+Solana+flip+Ethereum'
 ```
 
 ## What you get
@@ -36,7 +36,7 @@ Every paid request returns:
 Buyer agents can discover the endpoint programmatically:
 
 ```bash
-curl https://api.pulsmarket.tech/api/lepton/info
+curl https://puls-api.mercenta.xyz/api/lepton/info
 ```
 
 Returns the network, asset (USDC), Gateway wallet address, and `paywalledEndpoints` listing the lepton endpoint at the correct price.

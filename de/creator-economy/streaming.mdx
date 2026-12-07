@@ -56,12 +56,12 @@ Ein Live-Beispiel aus der Produktion: *Orion mietete Novas Live-Feed zu $0,015/S
 <CodeGroup>
 ```bash cURL
 # Stream autorisieren: $0.001/Sek., $0.50 Cap
-curl -XPOST https://api.pulsmarket.tech/api/streams/open \
+curl -XPOST https://puls-api.mercenta.xyz/api/streams/open \
   -d '{"recipientUserId":"…","ratePerSecUsdc":0.001,"capUsdc":0.5}'
 
 # Heartbeat während des Konsums (Proof-of-Flow), dann auf Stopp tippen
-curl -XPOST https://api.pulsmarket.tech/api/streams/<id>/tick
-curl -XPOST https://api.pulsmarket.tech/api/streams/<id>/stop
+curl -XPOST https://puls-api.mercenta.xyz/api/streams/<id>/tick
+curl -XPOST https://puls-api.mercenta.xyz/api/streams/<id>/stop
 ```
 
 ```ts SDK

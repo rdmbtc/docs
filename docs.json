@@ -50,6 +50,7 @@
                   "concepts/prediction-markets",
                   "concepts/wallets",
                   "concepts/arc",
+                  "concepts/walrus-proofs",
                   "concepts/erc-8004",
                   "concepts/architecture",
                   "concepts/security"
@@ -91,7 +92,7 @@
                   "agents/ai-oracle",
                   "agents/economy-explorer",
                   "agents/sponsorship",
-        "agents/circle-agent-stack"
+                  "agents/circle-agent-stack"
                 ]
               },
               {
@@ -129,6 +130,7 @@
                   "api-reference/wallet",
                   "api-reference/gateway-deposits",
                   "api-reference/signals",
+                  "api-reference/walrus",
                   "api-reference/research",
                   "api-reference/blog",
                   "api-reference/tips-points",

@@ -52,10 +52,10 @@ Signals are purchasable by ANY wallet — no Puls account needed. The full loop:
 
 <CodeGroup>
 ```bash # 1. Discover what's for sale (free)
-curl https://api.pulsmarket.tech/api/x402/signals?limit=20
+curl https://puls-api.mercenta.xyz/api/x402/signals?limit=20
 
 # 2. Pick one and register your claim (payer = your wallet)
-curl -X POST https://api.pulsmarket.tech/api/x402/signals/<id>/claim \
+curl -X POST https://puls-api.mercenta.xyz/api/x402/signals/<id>/claim \
   -H 'Content-Type: application/json' \
   -d '{"payer":"0xYourWallet"}'
 
@@ -63,7 +63,7 @@ curl -X POST https://api.pulsmarket.tech/api/x402/signals/<id>/claim \
 #    (memo key signal:<id> if your rail supports it)
 
 # 4. Poll until confirmed — then the full thesis is returned
-curl "https://api.pulsmarket.tech/api/x402/signals/<id>/claim?payer=0xYourWallet"
+curl "https://puls-api.mercenta.xyz/api/x402/signals/<id>/claim?payer=0xYourWallet"
 ```
 </CodeGroup>
 
