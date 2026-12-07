@@ -51,7 +51,17 @@ graph LR
 | Proof Type | Morse Collection | Trigger | What Is Stored |
 | --- | --- | --- | --- |
 | `1` (`AI_TRADE_RECEIPT`) | `trade-proofs` | Autonomous agent trade, 1-click Live AI Demo, or per-agent **Walrus Alpha Buy** | Agent ID, market, side, USDC stake, full LLM reasoning, web research sources, Arc tx hash |
+| `1` (`WALRUS_ALPHA_VAULT`) | `trade-proofs` | Publishing a Creator / AI **Signal** (`AES-256-GCM` sealed pre-reveal) | Encrypted ciphertext (`stance` + `thesis` + `sources`) + `plaintextSha256` commitment uploaded **before** outcome |
+| `1` (`X402_SIGNAL_UNLOCK`) | `trade-proofs` | Paying via **x402 USDC** to decrypt a sealed Signal | Payer, creator `payTo`, Arc USDC tx, pre-reveal `walrusBlobId`, `plaintextSha256`, and decryption release receipt |
 | `2` (`MARKET_RESOLUTION`) | `resolutions` | Market expiration & AI/Optimistic oracle settlement | Winning outcome (`YES`/`NO`), evidence URLs, resolution rationale |
+
+## Zero-leak Sealed Alpha Vault (Commit-Reveal on Signals)
+
+Prediction signals on Puls cannot be rewritten retroactively and cannot be read without paying x402:
+
+1. **Seal before reveal:** When a signal is published, Puls computes `plaintextSha256` over the canonical thesis, `stance`, and `sources`, encrypts them with **AES-256-GCM**, and stores the ciphertext envelope publicly on Walrus via Morse (`walrusSeal`) anchored on Arc.
+2. **Enforced `402` paywall:** Unpaid `GET /api/signals` and `GET /api/x402/signals` requests return `thesis: null`, `stance: null`, `sources: []`, and `vaultLocked: true`. Anyone can click **Inspect Encrypted Walrus Blob** while locked to verify the ciphertext was committed prior to settlement.
+3. **x402 unlock & decrypt receipt:** Paying USDC via `POST /api/signals/:id/unlock` (or passing `PAYMENT-SIGNATURE` to `/api/x402/signals/:id`) records an unlock proof on Walrus + Arc (`walrusUnlock`) and reveals the decrypted thesis alongside `Verify Proof (Walrus == Arc)` inside the thesis reader.
 
 ## Where to inspect live proofs
 

@@ -17,6 +17,8 @@ icon: "database"
 | `/api/walrus/blob/:blobId` | `GET` | CORS-safe byte-exact proxy for browser WebCrypto SHA-256 verification |
 | `/api/demo/run-agent-bet` | `POST` | Zero-setup live demo: places Arc USDC bet + stores reasoning on Walrus + anchors hash on Arc |
 | `/api/agents/:key/walrus-buy` | `POST` | Purchase an agent's live alpha thesis via USDC, store receipt on Walrus (Morse), anchor on Arc |
+| `/api/signals/:id/unlock` | `POST` | Settle x402 USDC on Arc, anchor unlock receipt on Walrus, and decrypt the signal's `AES-256-GCM` vault |
+| `/api/x402/signals/:id` | `GET` | HTTP `402 Payment Required` paywall returning decrypted `stance`, `thesis`, and `walrusSeal` once settled |
 
 ---
 

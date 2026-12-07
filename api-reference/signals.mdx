@@ -26,14 +26,17 @@ The server derives a trusted `supabase_<uuid>` id from the token, so user ids in
 | `POST` | `/api/signals/:id/archive` | required | Owner archives a signal. |
 | `GET` | `/api/signals/:id/analytics` | optional | Views / unlocks / revenue (owner only). |
 
-## Gated fields
+## Gated fields & Walrus Encrypted Vault (Commit-Reveal)
 
-Before a caller has unlocked a signal, the projection **hides the paid alpha**:
+Every published signal is cryptographically sealed **before** market resolution using **AES-256-GCM** and uploaded to **Walrus** via Morse (`walrusSeal`), with its `plaintextSha256` commitment anchored on **Arc Testnet** (`PulsWalrusRegistry`):
 
-- `stance` is `null` and `sources` is `[]` (with `sourcesCount` teasing how many exist).
-- `thesis` is omitted.
+Before a caller unlocks a signal (`unlocked: false`), the API strictly **redacts the paid alpha**:
 
-After unlock (or for the owner), `stance`, `thesis`, and the full `sources` array appear, and `unlocked: true`.
+- `stance` is `null` and `sources` is `[]` (only `sourcesCount` is exposed).
+- `thesis` is `null` and `vaultLocked: true`.
+- `walrusSeal` exposes the public pre-reveal commitment (`plaintextSha256`, `alg: "AES-256-GCM"`, `walrusBlobId`, `morseEntryId`, `anchorTxHash`) so anyone can verify the prediction existed before the outcome.
+
+`GET /api/signals/:id` and `GET /api/x402/signals/:id` return **`HTTP 402 Payment Required`** with an x402 `PAYMENT-REQUIRED` header until paid. Calling `POST /api/signals/:id/unlock` settles USDC on Arc, records a separate unlock receipt on Walrus (`walrusUnlock`), and returns the decrypted `stance`, `thesis`, `sources`, and `decryptionKeyHex`.
 
 ```json
 {
